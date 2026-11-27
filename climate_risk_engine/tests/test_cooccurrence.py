@@ -70,3 +70,56 @@ def test_change_reports_both_halves():
         del C.PAIRS["_t"]
     assert ch["R_early"] > 1.5 and ch["R_late"] > 1.5
     assert ch["early_years"][1] < ch["late_years"][0]
+
+
+# ── wiring: the site profile, the uncertainty ledger and the failure path ─────────────────────────────────────────────────────────────
+
+def test_summary_reads_each_pair_and_never_calls_a_weak_pair_strong():
+    sm = C.summary(_daily(7, link=0.6), boot=100)
+    assert sm["status"] == "modelled" and sm["not_a_damage_result"] is True
+    hw = sm["pairs"]["heat_rain"]
+    assert hw["status"] == "assessed" and hw["reading"] in ("no clear dependence at this site", "rarely occur on the same day (fewer than chance)") or hw["reading"].startswith("too few")
+    assert "damage" in " ".join(sm["limits"]).lower()
+
+
+def test_pair_without_a_fair_definition_is_not_assessed_with_the_reason():
+    d = _daily(8)
+    d["daily"]["precipitation_sum"] = [0.0] * len(d["daily"]["time"])          # a place where it never rains: no heavy-rain extreme exists
+    sm = C.summary(d, boot=50)
+    assert sm["pairs"]["rain_wind"]["status"] == "not_assessed" and "reason" in sm["pairs"]["rain_wind"]
+    assert "R" not in sm["pairs"]["rain_wind"]                                  # not assessed is never a number
+
+
+def test_too_short_a_record_is_null_not_zero():
+    d = _daily(9, years=(2000, 2010))
+    sm = C.summary(d, boot=50)
+    assert sm["status"] == "null" and "40" in sm["reason"] and sm["pairs"] == {}
+
+
+def test_ledger_carries_compound_pairs_and_the_joint_damage_gap():
+    from cri import uncertainty as U
+    prof = {"compound": C.summary(_daily(10, link=0.6), boot=100)}
+    ents = U.compound_dependence(prof)
+    assert ents and all(e["kind"] == "structural" for e in ents)
+    q = [e for e in ents if e["status"] == "quantified"]
+    assert q and all(e["low"] <= e["central"] <= e["high"] for e in q)
+    assert any("joint damage" in e["label"].lower() for e in U.build({}, [])["entries"] if e["status"] == "not_assessed")
+
+
+def test_ledger_says_not_assessed_when_the_data_could_not_be_fetched():
+    from cri import uncertainty as U
+    ents = U.compound_dependence({"compound": {"status": "null", "reason": "the 1950-2025 ERA5 daily series could not be fetched: timeout", "pairs": {}}})
+    assert len(ents) == 1 and ents[0]["status"] == "not_assessed" and "timeout" in ents[0]["reason"]
+    assert U.compound_dependence({}) == []
+
+
+def test_site_profile_survives_a_failed_fetch_and_marks_compound_null(monkeypatch):
+    from cri import siteprofile as SP
+    from cri.modellab import data as D
+
+    def boom(*a, **k):
+        raise RuntimeError("no network")
+    monkeypatch.setattr(D, "archive", boom)
+    c = SP.Ctx(13.08, 80.27, "T")
+    out = SP._timed_compound(c)
+    assert out["status"] == "null" and "no network" in out["reason"] and out["pairs"] == {}

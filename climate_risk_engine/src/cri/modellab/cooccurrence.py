@@ -187,3 +187,60 @@ def run_site(d: dict, boot: int = 1000) -> dict:
     for p in PAIRS:
         out["pairs"][p] = {"full": pair_stats(s, ev, p, boot=boot), "change": change(s, ev, p, boot=boot), "control": shift_control(s, ev, p)}
     return out
+
+
+# ── product summary: what the site profile and the uncertainty ledger carry ─────────────────────────────────────────────────────────────
+
+YEARS = (1950, 2025)                                           # fixed so results are reproducible and the cache key does not change every January
+MIN_VALID_SHARE = 0.70                                         # an extreme that exists for under 70 % of the year (too few wet days, say) is not a fair pair member
+MIN_EXPECTED = 3.0                                             # below this many chance joint days a ratio is noise
+PAIR_LABELS = {"heat_drought": "Heat extreme and dry spell", "rain_wind": "Heavy rain and strong gust", "heat_rain": "Heat extreme and heavy rain (same day)",
+               "rain_wet_antecedent": "Heavy rain after a wet week"}
+LIMITS = ["Same-day dependence of ERA5 reanalysis extremes at one grid cell. It is not a damage result and says nothing about whether joint damage exceeds the sum of single-hazard damage.",
+          "ERA5 smooths rain and gust extremes; station data may show different dependence.",
+          "Same-day pairs only: no lag (heat then storm), no surge, river or fire.",
+          "Not a warming-level result: the record is 1950-2025 as one sample, with ERA5's own observing-system changes inside it.",
+          "Heavy rain after a wet week is partly mechanical: rain persists."]
+
+
+def reading(st: dict) -> str:
+    """Plain-language reading of one pair from its ratio interval. Never stronger than the interval allows."""
+    if st["R"] is None:
+        return "no chance-expected joint days; cannot be read"
+    if st["expected_if_independent"] < MIN_EXPECTED:
+        return f"too few days to tell (only {st['expected_if_independent']} joint days expected by chance)"
+    lo, hi = st["ci95"]
+    if lo is not None and lo > 1.0:
+        return "occur on the same day more often than chance"
+    if hi is not None and hi < 1.0:
+        return "rarely occur on the same day (fewer than chance)"
+    return "no clear dependence at this site"
+
+
+def summary(d: dict, boot: int = 500) -> dict:
+    """The compound block of a site profile from an Open-Meteo/ERA5 daily response. A pair that cannot be formed is not_assessed with the reason, never zero."""
+    s = load(d)
+    yrs = sorted(set(s["year"].tolist()))
+    base = {"status": "null", "pairs": {}, "source": "ERA5 reanalysis via Open-Meteo archive (daily max temperature, precipitation, 10 m gust)", "years": [yrs[0], yrs[-1]] if yrs else None,
+            "method": "Ratio R of days both extremes occur to days expected if independent within the time of year (seasonal thresholds, year-block bootstrap, shifted-series control). See docs/COMPOUND_COOCCURRENCE.md.",
+            "limits": LIMITS, "not_a_damage_result": True}
+    if len(yrs) < 40:
+        base["reason"] = f"only {len(yrs)} years of daily data; at least 40 are needed"
+        return base
+    ev = events(s)
+    share = {k: float(ev["_valid"][k].mean()) for k in ("heat", "gust", "heavy_rain", "dry30", "wet7")}
+    for p, (ka, kb, _) in PAIRS.items():
+        lab = PAIR_LABELS.get(p, p)
+        low = [k for k in (ka, kb) if share[k] < MIN_VALID_SHARE]
+        if low:
+            base["pairs"][p] = {"label": lab, "status": "not_assessed", "reason": f"the extreme '{low[0]}' is defined for only {100 * share[low[0]]:.0f} % of days at this place (too few wet days or too uniform), so a fair pair cannot be formed"}
+            continue
+        st = pair_stats(s, ev, p, boot=boot)
+        ctl = shift_control(s, ev, p, boot=100)
+        base["pairs"][p] = {"label": lab, "status": "assessed", "R": st["R"], "ci95": st["ci95"], "joint_days": st["joint_days"], "expected_if_independent": st["expected_if_independent"],
+                            "p_second_given_first": st["p_B_given_A"], "p_second": st["p_B"], "control_R": ctl["mean"], "reading": reading(st)}
+    if any(v["status"] == "assessed" for v in base["pairs"].values()):
+        base["status"] = "modelled"
+    else:
+        base["reason"] = "no pair could be formed at this place"
+    return base

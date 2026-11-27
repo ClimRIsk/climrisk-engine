@@ -1589,6 +1589,15 @@ def ahp_weights_and_rank(request: AHPRequest) -> dict:
     return out
 
 
+@app.get("/hazards/compound", dependencies=[_AUTH], tags=["Decision support"])
+def compound_cooccurrence(lat: float, lon: float) -> dict:
+    """Do pairs of extremes (heavy rain and gust, heat and dry spell, heat and heavy rain, rain after a wet week) land on the same day more often than chance at this place? ERA5 1950-2025. Dependence evidence only: not a damage or loss result, and a pair that cannot be formed is returned as not assessed with the reason, never as zero."""
+    from .. import siteprofile
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        raise HTTPException(status_code=422, detail="invalid coordinates")
+    return siteprofile._timed_compound(siteprofile.Ctx(lat, lon, "Site"))
+
+
 @app.get("/india/flood-atlas", dependencies=[_AUTH], tags=["Decision support"])
 def india_flood_atlas_lookup(lat: float, lon: float) -> dict:
     """Observed flood history for the Indian district containing the point, from the NRSC/NDMA Flood Affected Area Atlas (1998-2022). A missing record is never reported as zero."""

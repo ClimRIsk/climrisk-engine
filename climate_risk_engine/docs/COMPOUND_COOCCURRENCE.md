@@ -95,6 +95,17 @@ Definition: heavy-rain day after a wet previous 7 days (above the seasonal 75th 
 
 Independent check: a separate plain-pandas calculation with different rules (calendar-month thresholds, 90th percentile for heat, gust and heavy rain, 20th percentile for the 30-day dry spell) at five sites gave the same signs everywhere. Rain and gust R 2.2 to 3.6, heat and dry spell 1.4 to 2.2, same-day heat and heavy rain 0.02 to 1.09 (Rotterdam highest). Sizes are smaller than in the table, as expected with less extreme thresholds; the conclusions do not depend on the exact threshold rule.
 
+## In the engine (wired 27 Nov 2026)
+
+The same estimator now runs for any coordinate:
+
+- **Site profile** (`siteprofile.profile`): a `compound` block beside `hazards`, computed in parallel with them from the place's own 1950-2025 ERA5 series (about 25 s the first time, then cached). Each pair is `assessed` (ratio, 95 % range, joint days seen against expected, shifted-series control, plain-language reading) or `not_assessed` with the reason (for example a desert where heavy-rain days are too few to define a fair pair); a failed fetch gives `status: null` with the reason, never zero. It does not touch hazard counts or top severity.
+- **Uncertainty ledger** (`uncertainty.compound_dependence`, used by `site_ledger` when a profile is supplied): one structural entry per pair, plus a standing "Joint damage when hazards coincide" not-assessed entry, because no joint damage function or loss data exists.
+- **API**: `GET /hazards/compound?lat=&lon=`.
+- **Old assumption**: the insurer-facing compound uplift in `climate/physical_risk.py` now states in its own result field (`compound_event_basis`) that it is a hand-typed assumption. It still acts on the number; it was not removed.
+
+Tests: `tests/test_cooccurrence.py` covers the estimator, the not-assessed paths, the ledger entries and a failed fetch. Not done: the report and 3D viewer do not display the block yet; the loss path does not use it.
+
 ## What this supports
 
 1. **Heavy rain and strong gusts come together.** Median R 3.9; the interval is above 1 at 8 of 10 sites (Chennai 5.4, Mumbai 6.3, Sydney 5.2, Rotterdam 4.4, Houston 4.1). Jakarta and Lagos show no dependence. This is the storm signature: for a site exposed to both flood and wind, adding the two independently understates how often they hit the same day.

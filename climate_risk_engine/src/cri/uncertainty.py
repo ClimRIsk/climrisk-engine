@@ -255,6 +255,26 @@ def hazard_concordance(profile: Optional[dict]) -> dict:
             "reading": ("Perils with two or more answering sources are cross-checked; those with one are not, and the answer says why. A peril with no answer is not assessed, never safe.")}
 
 
+def compound_dependence(profile: Optional[dict]) -> list:
+    """Ledger entries for hazard co-occurrence, read from `profile["compound"]` (nothing is re-run). One entry per pair: R is the ratio of observed to chance joint days
+    (1 = independent), its 95 % range comes from resampling years. Evidence about dependence only; whether joint damage exceeds the sum is a separate doubt, listed as not assessed."""
+    c = (profile or {}).get("compound")
+    if not c:
+        return []
+    if c.get("status") != "modelled":
+        return [entry("compound_dependence", "Co-occurrence of hazards at this site", "structural", "not_assessed", reason=c.get("reason") or "the daily record needed was not available")]
+    out = []
+    for k, v in c["pairs"].items():
+        key, lab = f"compound_{k}", f"Co-occurrence: {v['label'].lower()}"
+        if v["status"] != "assessed" or v["R"] is None or v["ci95"][0] is None:
+            out.append(entry(key, lab, "structural", "not_assessed", reason=v.get("reason") or "too few joint days to estimate"))
+            continue
+        out.append(entry(key, lab, "structural", "quantified", low=v["ci95"][0], central=v["R"], high=v["ci95"][1], unit="ratio to chance (1 = independent)",
+                         source="ERA5 daily, 1950-2025 (modellab/cooccurrence.py)", method="year-block bootstrap of observed over chance-expected same-day joint extremes",
+                         note=f"{v['reading']}; {v['joint_days']} joint days seen against {v['expected_if_independent']} expected by chance. Shifted-series control R {v['control_R']}."))
+    return out
+
+
 def projection_sources(proj: Optional[dict]) -> dict:
     """From `modellab.projection_check.rain_projection_sources`: do two different climate-model pipelines agree on how much heavier extreme rain gets?"""
     if not proj or not proj.get("available"):
@@ -294,6 +314,7 @@ NOT_ASSESSED = (
     ("scenario", "Choice of emissions pathway", "run each pathway and show them side by side; a single ledger holds one"),
     ("structural", "Hydrological and hydraulic model form (JRC river maps)", "the JRC maps are one model chain (LISFLOOD into LISFLOOD-FP); no second global flood model is held to compare"),
     ("parameter", "Asset values and exposure", "the user's own values are used as given; their error is not assessed"),
+    ("structural", "Joint damage when hazards coincide", "the loss model adds hazards separately; there is no joint damage function and no event loss data to test whether combined damage exceeds the sum (docs/COMPOUND_COOCCURRENCE.md)"),
 )
 
 
@@ -327,6 +348,7 @@ def site_ledger(lat: float, lon: float, depth_m: Optional[float] = None, contine
             parameter_sensitivity(sens), tc_sources(tc_winds), projection_sources(projection), rain_event_check(event_check)]
     if profile:
         ents += [e for e in (peril_concordance(profile, p) for p in PERILS) if e["sources"] or e["not_assessed"] or e["unrated"]]
+        ents += compound_dependence(profile)
     ents = [e for e in ents if e]
     ents.append(damage_curve_transfer(depth_m, continent, asset_class) if depth_m is not None else
                 entry("damage_curve", "Damage curve (depth to loss)", "structural", "not_assessed", reason="no flood depth supplied to evaluate the curve at"))

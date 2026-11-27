@@ -500,6 +500,7 @@ class PhysicalRiskResult:
     # ── Compound event uplift (Fix #2) ────────────────────────────────────────
     compound_event_uplift_pct: float = 0.0    # % EAL increase from co-occurring hazards
     compound_event_pairs: List[str] = field(default_factory=list)
+    compound_event_basis: str = ("ASSUMPTION: hand-typed co-occurrence matrix and a fixed 12 % EAL uplift per pair; not derived from data. Measured same-day co-occurrence at the site is in the site profile (compound) and docs/COMPOUND_COOCCURRENCE.md.")
 
     # ── Climate-adjusted WACC (Fix #3) ───────────────────────────────────────
     climate_credit_spread_bps: float = 0.0    # basis points added to base WACC

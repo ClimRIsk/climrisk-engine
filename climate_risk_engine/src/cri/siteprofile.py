@@ -15,6 +15,9 @@ Status of each hazard (the only four values):
 Every entry also carries `attempts` (each rung tried, in order, and why it passed or failed), `method`, `sources`
 and, where the model reports one, an evidence grade. Entries stream out through `progress` as they finish.
 
+Beside the hazards the profile carries `compound`: same-day co-occurrence of pairs of extremes (heavy rain and gust, heat and dry spell, heat and heavy rain, rain after
+a wet week) from 76 years of ERA5, each pair with an interval or a reason it was not assessed. It is dependence evidence only and feeds no loss figure.
+
 3D twin: if a twin built by `asset_twin.build_twin` is supplied (or one is cached for the place) its event history and
 routed flood scenarios are reused where the direct sources fail, and it is reported under `history`.
 """
@@ -472,6 +475,16 @@ def hazard_keys() -> list:
     return [k.replace("lab:", "") for k, _, _ in registry()]
 
 
+def _compound(c: Ctx) -> dict:
+    """Same-day co-occurrence of hazard pairs from 76 years of ERA5 (modellab/cooccurrence.py). Evidence about dependence only: it feeds no loss number."""
+    from .modellab import cooccurrence as CO
+    from .modellab import data as D
+    st, d = c.once("compound_era5", lambda: D.archive(c.lat, c.lon, CO.YEARS[0], CO.YEARS[1], daily=CO.VARS))
+    if st != "ok":
+        return {"status": "null", "pairs": {}, "reason": f"the 1950-2025 ERA5 daily series could not be fetched: {d}", "limits": CO.LIMITS, "not_a_damage_result": True}
+    return CO.summary(d)
+
+
 def _history(c: Ctx) -> dict:
     out: dict = {"storms": None, "twin": None, "note": "Events from the data the engine holds; not a complete record of everything that has happened here."}
     try:
@@ -558,6 +571,11 @@ def profile(lat: float, lon: float, name: str = "Site", twin: Optional[dict] = N
     results: dict = {}
     order = {"fast": 0, "site": 1, "deep": 2}
     reg = sorted(reg, key=lambda r: order.get(r[1], 3))
+    cmp_box: dict = {}
+    cmp_th = None
+    if only is None and registry_override is None:
+        cmp_th = threading.Thread(target=lambda: cmp_box.update(v=_timed_compound(c)), daemon=True)
+        cmp_th.start()
     ex = ThreadPoolExecutor(max_workers=workers)
     futs = {ex.submit(lambda fn=fn, k=k: _timed(fn, c, k)): (k, tier) for k, tier, fn in reg}
     try:
@@ -580,7 +598,12 @@ def profile(lat: float, lon: float, name: str = "Site", twin: Optional[dict] = N
     hz = {k.replace("lab:", ""): v for k, v in results.items()}
     counts = {s: sum(1 for e in hz.values() if e["status"] == s) for s in STATUSES}
     sevs = [e["severity"] for e in hz.values() if e["severity"] in SEV and e["status"] in ("modelled", "constructed")]
-    out = {"location": {"lat": lat, "lon": lon, "name": name}, "hazards": hz, "counts": counts,
+    if cmp_th is not None:
+        cmp_th.join(timeout=max(1.0, budget_s - (time.time() - t0)))
+    compound = cmp_box.get("v") if cmp_th is not None else None
+    if cmp_th is not None and compound is None:
+        compound = {"status": "null", "pairs": {}, "reason": f"not finished in {budget_s:.0f} s", "not_a_damage_result": True}
+    out = {"location": {"lat": lat, "lon": lon, "name": name}, "hazards": hz, "counts": counts, "compound": compound,
            "top_severity": max(sevs, key=SEV.index) if sevs else None,
            "null_hazards": sorted(k for k, e in hz.items() if e["status"] == "null"),
            "history": _history(c) if only is None else None,
@@ -594,6 +617,13 @@ def profile(lat: float, lon: float, name: str = "Site", twin: Optional[dict] = N
         except Exception:                                    # noqa: BLE001
             pass
     return out
+
+
+def _timed_compound(c: Ctx) -> dict:
+    try:
+        return _compound(c)
+    except Exception as e:                                   # noqa: BLE001
+        return {"status": "null", "pairs": {}, "reason": f"{type(e).__name__}: {str(e)[:140]}", "not_a_damage_result": True}
 
 
 def _timed(fn: Callable, c: Ctx, key: str) -> dict:
