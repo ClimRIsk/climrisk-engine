@@ -76,8 +76,10 @@ _CMIP6_HAZARD_MULTIPLIER: Dict[str, Dict[str, Dict[int, float]]] = {
 
 # ── Compound event co-occurrence matrix (Fix #2) ──────────────────────────────
 # Fraction of years where both hazards co-occur at the same asset location.
-# Positive correlation under climate warming → joint damage > sum of parts.
-# Source: IPCC AR6 Chapter 11 Table 11.1 / Zscheischler et al. 2020.
+# ASSUMPTION, NOT DATA (labelled 27 Nov 2026). No source was traced for these values: AR6 Ch.11 Table 11.1 does not tabulate co-occurrence
+# probabilities (docs/CONSTANTS_AUDIT_2026-10-28.md), and the quantity ("co-occur given both are active") is not defined. Same-day co-occurrence measured
+# from ERA5 at ten sites (docs/COMPOUND_COOCCURRENCE.md) neither reproduces nor validates them, and contradicts the sign of flood+heat (same-day heat and
+# heavy rain avoid each other). The "joint damage > sum of parts" idea below is an assumption, not a result.
 # Entry [A][B] = probability that hazard A and B co-occur given both are active.
 _COMPOUND_CO_OCCURRENCE: Dict[str, Dict[str, float]] = {
     "flood":        {"heat": 0.18, "water_stress": 0.12, "cyclone": 0.08, "wildfire": 0.05},

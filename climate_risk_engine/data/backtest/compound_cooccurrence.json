@@ -1,0 +1,2192 @@
+{
+ "method": "Do two extremes occur on the same day more often than chance? An empirical co-occurrence study on ERA5 daily data.",
+ "source": "ERA5 reanalysis via Open-Meteo archive (daily tmax, precipitation, 10 m gust)",
+ "years": [
+  1950,
+  2025
+ ],
+ "pair_definitions": {
+  "heat_drought": "tmax above its seasonal 95th percentile and 30-day rain at or below its seasonal 10th percentile",
+  "rain_wind": "daily rain above the 95th percentile of wet days and gust above its seasonal 95th percentile",
+  "heat_rain": "tmax above its seasonal 95th percentile and daily rain above the 95th percentile of wet days",
+  "rain_wet_antecedent": "heavy-rain day after a wet previous 7 days (above the seasonal 75th percentile): partly mechanical, rain persists"
+ },
+ "sites": {
+  "Chennai": {
+   "pairs": {
+    "heat_drought": {
+     "full": {
+      "pair": "heat_drought",
+      "R": 2.794,
+      "ci95": [
+       1.976,
+       3.575
+      ],
+      "joint_days": 278,
+      "expected_if_independent": 99.5,
+      "days_A": 1013,
+      "days_B": 2718,
+      "days_counted": 27729,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.2744,
+      "p_B": 0.098
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 2.737,
+      "R_late": 2.937,
+      "R_diff_late_minus_early": 0.2,
+      "R_diff_ci95": [
+       -1.323,
+       1.628
+      ],
+      "joint_days_per_decade_early": 50.26,
+      "joint_days_per_decade_late": 22.89
+     },
+     "control": {
+      "R_shifted": [
+       0.58,
+       0.563,
+       1.271,
+       0.842
+      ],
+      "mean": 0.814
+     }
+    },
+    "rain_wind": {
+     "full": {
+      "pair": "rain_wind",
+      "R": 5.404,
+      "ci95": [
+       4.018,
+       7.277
+      ],
+      "joint_days": 112,
+      "expected_if_independent": 20.7,
+      "days_A": 453,
+      "days_B": 1275,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.2472,
+      "p_B": 0.0459
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 8.369,
+      "R_late": 4.011,
+      "R_diff_late_minus_early": -4.358,
+      "R_diff_ci95": [
+       -6.707,
+       -1.148
+      ],
+      "joint_days_per_decade_early": 11.32,
+      "joint_days_per_decade_late": 18.16
+     },
+     "control": {
+      "R_shifted": [
+       1.882,
+       1.013,
+       0.917,
+       1.061
+      ],
+      "mean": 1.218
+     }
+    },
+    "heat_rain": {
+     "full": {
+      "pair": "heat_rain",
+      "R": 0.171,
+      "ci95": [
+       0.0,
+       0.416
+      ],
+      "joint_days": 3,
+      "expected_if_independent": 17.6,
+      "days_A": 1017,
+      "days_B": 453,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.0029,
+      "p_B": 0.0163
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 0.0,
+      "R_late": 0.446,
+      "R_diff_late_minus_early": 0.446,
+      "R_diff_ci95": [
+       0.0,
+       0.922
+      ],
+      "joint_days_per_decade_early": 0.0,
+      "joint_days_per_decade_late": 0.79
+     },
+     "control": {
+      "R_shifted": [
+       1.194,
+       0.966,
+       0.739,
+       0.966
+      ],
+      "mean": 0.966
+     }
+    },
+    "rain_wet_antecedent": {
+     "full": {
+      "pair": "rain_wet_antecedent",
+      "R": 2.41,
+      "ci95": [
+       2.121,
+       2.669
+      ],
+      "joint_days": 271,
+      "expected_if_independent": 112.5,
+      "days_A": 453,
+      "days_B": 6838,
+      "days_counted": 27752,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.5982,
+      "p_B": 0.2464
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 2.654,
+      "R_late": 2.167,
+      "R_diff_late_minus_early": -0.487,
+      "R_diff_ci95": [
+       -0.98,
+       0.016
+      ],
+      "joint_days_per_decade_early": 28.95,
+      "joint_days_per_decade_late": 42.37
+     },
+     "control": {
+      "R_shifted": [
+       0.951,
+       1.067,
+       1.129,
+       0.969
+      ],
+      "mean": 1.029
+     }
+    }
+   },
+   "event_days": {
+    "heat": 1017,
+    "gust": 1275,
+    "heavy_rain": 453,
+    "dry30": 2718,
+    "wet7": 6838
+   },
+   "valid_share": {
+    "heat": 1.0,
+    "gust": 1.0,
+    "heavy_rain": 1.0,
+    "dry30": 0.999,
+    "wet7": 1.0
+   },
+   "lat": 13.08,
+   "lon": 80.27,
+   "climate": "monsoon, cyclone coast"
+  },
+  "Houston": {
+   "pairs": {
+    "heat_drought": {
+     "full": {
+      "pair": "heat_drought",
+      "R": 3.493,
+      "ci95": [
+       2.943,
+       4.109
+      ],
+      "joint_days": 387,
+      "expected_if_independent": 110.8,
+      "days_A": 1104,
+      "days_B": 2773,
+      "days_counted": 27729,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.3505,
+      "p_B": 0.1
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 3.749,
+      "R_late": 3.422,
+      "R_diff_late_minus_early": -0.327,
+      "R_diff_ci95": [
+       -1.628,
+       0.878
+      ],
+      "joint_days_per_decade_early": 47.37,
+      "joint_days_per_decade_late": 54.47
+     },
+     "control": {
+      "R_shifted": [
+       0.994,
+       1.109,
+       1.386,
+       0.894
+      ],
+      "mean": 1.096
+     }
+    },
+    "rain_wind": {
+     "full": {
+      "pair": "rain_wind",
+      "R": 4.08,
+      "ci95": [
+       3.286,
+       4.83
+      ],
+      "joint_days": 95,
+      "expected_if_independent": 23.3,
+      "days_A": 492,
+      "days_B": 1319,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.1931,
+      "p_B": 0.0475
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 4.717,
+      "R_late": 3.608,
+      "R_diff_late_minus_early": -1.109,
+      "R_diff_ci95": [
+       -2.724,
+       0.668
+      ],
+      "joint_days_per_decade_early": 9.74,
+      "joint_days_per_decade_late": 15.26
+     },
+     "control": {
+      "R_shifted": [
+       1.331,
+       1.245,
+       0.816,
+       1.074
+      ],
+      "mean": 1.117
+     }
+    },
+    "heat_rain": {
+     "full": {
+      "pair": "heat_rain",
+      "R": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "joint_days": 0,
+      "expected_if_independent": 20.1,
+      "days_A": 1114,
+      "days_B": 492,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.0,
+      "p_B": 0.0177
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 0.0,
+      "R_late": 0.0,
+      "R_diff_late_minus_early": 0.0,
+      "R_diff_ci95": [
+       0.0,
+       0.0
+      ],
+      "joint_days_per_decade_early": 0.0,
+      "joint_days_per_decade_late": 0.0
+     },
+     "control": {
+      "R_shifted": [
+       1.147,
+       0.898,
+       0.748,
+       1.047
+      ],
+      "mean": 0.96
+     }
+    },
+    "rain_wet_antecedent": {
+     "full": {
+      "pair": "rain_wet_antecedent",
+      "R": 1.806,
+      "ci95": [
+       1.609,
+       1.969
+      ],
+      "joint_days": 223,
+      "expected_if_independent": 123.5,
+      "days_A": 492,
+      "days_B": 6950,
+      "days_counted": 27752,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.4533,
+      "p_B": 0.2504
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 1.694,
+      "R_late": 1.762,
+      "R_diff_late_minus_early": 0.068,
+      "R_diff_ci95": [
+       -0.288,
+       0.393
+      ],
+      "joint_days_per_decade_early": 17.89,
+      "joint_days_per_decade_late": 40.79
+     },
+     "control": {
+      "R_shifted": [
+       0.996,
+       0.802,
+       0.915,
+       0.996
+      ],
+      "mean": 0.927
+     }
+    }
+   },
+   "event_days": {
+    "heat": 1114,
+    "gust": 1319,
+    "heavy_rain": 492,
+    "dry30": 2773,
+    "wet7": 6950
+   },
+   "valid_share": {
+    "heat": 1.0,
+    "gust": 1.0,
+    "heavy_rain": 1.0,
+    "dry30": 0.999,
+    "wet7": 1.0
+   },
+   "lat": 29.76,
+   "lon": -95.37,
+   "climate": "humid subtropical, hurricane coast"
+  },
+  "Rotterdam": {
+   "pairs": {
+    "heat_drought": {
+     "full": {
+      "pair": "heat_drought",
+      "R": 1.713,
+      "ci95": [
+       1.409,
+       2.001
+      ],
+      "joint_days": 212,
+      "expected_if_independent": 123.8,
+      "days_A": 1230,
+      "days_B": 2785,
+      "days_counted": 27729,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.1724,
+      "p_B": 0.1004
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 1.739,
+      "R_late": 1.759,
+      "R_diff_late_minus_early": 0.02,
+      "R_diff_ci95": [
+       -0.605,
+       0.851
+      ],
+      "joint_days_per_decade_early": 17.63,
+      "joint_days_per_decade_late": 38.16
+     },
+     "control": {
+      "R_shifted": [
+       0.962,
+       0.97,
+       0.97,
+       0.986
+      ],
+      "mean": 0.972
+     }
+    },
+    "rain_wind": {
+     "full": {
+      "pair": "rain_wind",
+      "R": 4.427,
+      "ci95": [
+       3.797,
+       5.036
+      ],
+      "joint_days": 123,
+      "expected_if_independent": 27.8,
+      "days_A": 566,
+      "days_B": 1361,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.2173,
+      "p_B": 0.049
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 4.199,
+      "R_late": 4.418,
+      "R_diff_late_minus_early": 0.22,
+      "R_diff_ci95": [
+       -1.118,
+       1.4
+      ],
+      "joint_days_per_decade_early": 12.11,
+      "joint_days_per_decade_late": 20.26
+     },
+     "control": {
+      "R_shifted": [
+       0.864,
+       1.08,
+       0.936,
+       1.26
+      ],
+      "mean": 1.035
+     }
+    },
+    "heat_rain": {
+     "full": {
+      "pair": "heat_rain",
+      "R": 1.242,
+      "ci95": [
+       0.787,
+       1.67
+      ],
+      "joint_days": 31,
+      "expected_if_independent": 25.0,
+      "days_A": 1230,
+      "days_B": 566,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.0252,
+      "p_B": 0.0204
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 1.267,
+      "R_late": 1.136,
+      "R_diff_late_minus_early": -0.13,
+      "R_diff_ci95": [
+       -1.232,
+       0.843
+      ],
+      "joint_days_per_decade_early": 2.11,
+      "joint_days_per_decade_late": 6.05
+     },
+     "control": {
+      "R_shifted": [
+       1.362,
+       0.681,
+       0.681,
+       1.082
+      ],
+      "mean": 0.952
+     }
+    },
+    "rain_wet_antecedent": {
+     "full": {
+      "pair": "rain_wet_antecedent",
+      "R": 1.534,
+      "ci95": [
+       1.361,
+       1.668
+      ],
+      "joint_days": 217,
+      "expected_if_independent": 141.4,
+      "days_A": 566,
+      "days_B": 6927,
+      "days_counted": 27752,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.3834,
+      "p_B": 0.2496
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 1.448,
+      "R_late": 1.562,
+      "R_diff_late_minus_early": 0.114,
+      "R_diff_ci95": [
+       -0.21,
+       0.424
+      ],
+      "joint_days_per_decade_early": 22.11,
+      "joint_days_per_decade_late": 35.0
+     },
+     "control": {
+      "R_shifted": [
+       0.926,
+       0.956,
+       0.94,
+       0.926
+      ],
+      "mean": 0.937
+     }
+    }
+   },
+   "event_days": {
+    "heat": 1230,
+    "gust": 1361,
+    "heavy_rain": 566,
+    "dry30": 2785,
+    "wet7": 6927
+   },
+   "valid_share": {
+    "heat": 1.0,
+    "gust": 1.0,
+    "heavy_rain": 1.0,
+    "dry30": 0.999,
+    "wet7": 1.0
+   },
+   "lat": 51.92,
+   "lon": 4.48,
+   "climate": "temperate maritime"
+  },
+  "Dubai": {
+   "pairs": {
+    "heat_drought": {
+     "full": {
+      "pair": "heat_drought",
+      "R": 2.078,
+      "ci95": [
+       1.576,
+       2.662
+      ],
+      "joint_days": 127,
+      "expected_if_independent": 61.1,
+      "days_A": 425,
+      "days_B": 1702,
+      "days_counted": 11465,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.2988,
+      "p_B": 0.1485
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 1.532,
+      "R_late": 1.819,
+      "R_diff_late_minus_early": 0.288,
+      "R_diff_ci95": [
+       -0.72,
+       1.326
+      ],
+      "joint_days_per_decade_early": 3.68,
+      "joint_days_per_decade_late": 29.74
+     },
+     "control": {
+      "R_shifted": [
+       1.257,
+       1.274,
+       0.931,
+       0.573
+      ],
+      "mean": 1.009
+     }
+    },
+    "rain_wind": {
+     "full": {
+      "pair": "rain_wind",
+      "R": 3.722,
+      "ci95": [
+       1.325,
+       6.07
+      ],
+      "joint_days": 7,
+      "expected_if_independent": 1.9,
+      "days_A": 39,
+      "days_B": 571,
+      "days_counted": 11723,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.1795,
+      "p_B": 0.0487
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 1.164,
+      "R_late": 5.802,
+      "R_diff_late_minus_early": 4.638,
+      "R_diff_ci95": [
+       0.398,
+       7.641
+      ],
+      "joint_days_per_decade_early": 0.26,
+      "joint_days_per_decade_late": 1.58
+     },
+     "control": {
+      "R_shifted": [
+       2.127,
+       1.064,
+       1.064,
+       0.532
+      ],
+      "mean": 1.197
+     }
+    },
+    "heat_rain": {
+     "full": {
+      "pair": "heat_rain",
+      "R": 0.684,
+      "ci95": [
+       0.0,
+       2.357
+      ],
+      "joint_days": 1,
+      "expected_if_independent": 1.5,
+      "days_A": 419,
+      "days_B": 39,
+      "days_counted": 11723,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.0024,
+      "p_B": 0.0033
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 0.0,
+      "R_late": 0.872,
+      "R_diff_late_minus_early": 0.872,
+      "R_diff_ci95": [
+       0.0,
+       2.781
+      ],
+      "joint_days_per_decade_early": 0.0,
+      "joint_days_per_decade_late": 0.26
+     },
+     "control": {
+      "R_shifted": [
+       1.368,
+       0.0,
+       0.684,
+       1.368
+      ],
+      "mean": 0.855
+     }
+    },
+    "rain_wet_antecedent": {
+     "full": {
+      "pair": "rain_wet_antecedent",
+      "R": 3.305,
+      "ci95": [
+       2.672,
+       3.858
+      ],
+      "joint_days": 32,
+      "expected_if_independent": 9.7,
+      "days_A": 39,
+      "days_B": 2923,
+      "days_counted": 11716,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.8205,
+      "p_B": 0.2495
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 2.88,
+      "R_late": 3.783,
+      "R_diff_late_minus_early": 0.903,
+      "R_diff_ci95": [
+       -0.474,
+       2.189
+      ],
+      "joint_days_per_decade_early": 3.95,
+      "joint_days_per_decade_late": 4.47
+     },
+     "control": {
+      "R_shifted": [
+       1.446,
+       0.826,
+       1.033,
+       0.826
+      ],
+      "mean": 1.033
+     }
+    }
+   },
+   "event_days": {
+    "heat": 968,
+    "gust": 1333,
+    "heavy_rain": 39,
+    "dry30": 1702,
+    "wet7": 5464
+   },
+   "valid_share": {
+    "heat": 1.0,
+    "gust": 1.0,
+    "heavy_rain": 0.422,
+    "dry30": 0.413,
+    "wet7": 1.0
+   },
+   "lat": 25.2,
+   "lon": 55.27,
+   "climate": "arid"
+  },
+  "Mumbai": {
+   "pairs": {
+    "heat_drought": {
+     "full": {
+      "pair": "heat_drought",
+      "R": 2.164,
+      "ci95": [
+       1.437,
+       3.059
+      ],
+      "joint_days": 76,
+      "expected_if_independent": 35.1,
+      "days_A": 473,
+      "days_B": 971,
+      "days_counted": 13908,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.1607,
+      "p_B": 0.0698
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 3.774,
+      "R_late": 1.349,
+      "R_diff_late_minus_early": -2.424,
+      "R_diff_ci95": [
+       -4.196,
+       -0.609
+      ],
+      "joint_days_per_decade_early": 11.05,
+      "joint_days_per_decade_late": 8.95
+     },
+     "control": {
+      "R_shifted": [
+       0.513,
+       1.082,
+       0.57,
+       1.424
+      ],
+      "mean": 0.897
+     }
+    },
+    "rain_wind": {
+     "full": {
+      "pair": "rain_wind",
+      "R": 6.27,
+      "ci95": [
+       5.138,
+       7.678
+      ],
+      "joint_days": 140,
+      "expected_if_independent": 22.3,
+      "days_A": 470,
+      "days_B": 778,
+      "days_counted": 17176,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.2979,
+      "p_B": 0.0453
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 7.297,
+      "R_late": 5.432,
+      "R_diff_late_minus_early": -1.864,
+      "R_diff_ci95": [
+       -4.11,
+       0.72
+      ],
+      "joint_days_per_decade_early": 13.68,
+      "joint_days_per_decade_late": 23.16
+     },
+     "control": {
+      "R_shifted": [
+       1.165,
+       1.12,
+       0.985,
+       1.075
+      ],
+      "mean": 1.086
+     }
+    },
+    "heat_rain": {
+     "full": {
+      "pair": "heat_rain",
+      "R": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "joint_days": 0,
+      "expected_if_independent": 14.4,
+      "days_A": 622,
+      "days_B": 470,
+      "days_counted": 17176,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.0,
+      "p_B": 0.0274
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 0.0,
+      "R_late": 0.0,
+      "R_diff_late_minus_early": 0.0,
+      "R_diff_ci95": [
+       0.0,
+       0.0
+      ],
+      "joint_days_per_decade_early": 0.0,
+      "joint_days_per_decade_late": 0.0
+     },
+     "control": {
+      "R_shifted": [
+       1.386,
+       1.386,
+       1.108,
+       1.108
+      ],
+      "mean": 1.247
+     }
+    },
+    "rain_wet_antecedent": {
+     "full": {
+      "pair": "rain_wet_antecedent",
+      "R": 2.489,
+      "ci95": [
+       2.257,
+       2.694
+      ],
+      "joint_days": 287,
+      "expected_if_independent": 115.3,
+      "days_A": 470,
+      "days_B": 3977,
+      "days_counted": 17176,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.6106,
+      "p_B": 0.2315
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 2.425,
+      "R_late": 2.445,
+      "R_diff_late_minus_early": 0.021,
+      "R_diff_ci95": [
+       -0.405,
+       0.457
+      ],
+      "joint_days_per_decade_early": 35.53,
+      "joint_days_per_decade_late": 40.0
+     },
+     "control": {
+      "R_shifted": [
+       1.188,
+       0.945,
+       0.919,
+       0.997
+      ],
+      "mean": 1.012
+     }
+    }
+   },
+   "event_days": {
+    "heat": 1082,
+    "gust": 1284,
+    "heavy_rain": 470,
+    "dry30": 971,
+    "wet7": 5740
+   },
+   "valid_share": {
+    "heat": 1.0,
+    "gust": 1.0,
+    "heavy_rain": 0.619,
+    "dry30": 0.501,
+    "wet7": 1.0
+   },
+   "lat": 19.08,
+   "lon": 72.88,
+   "climate": "monsoon coast"
+  },
+  "Jakarta": {
+   "pairs": {
+    "heat_drought": {
+     "full": {
+      "pair": "heat_drought",
+      "R": 0.733,
+      "ci95": [
+       0.355,
+       1.319
+      ],
+      "joint_days": 88,
+      "expected_if_independent": 120.0,
+      "days_A": 1304,
+      "days_B": 2554,
+      "days_counted": 27729,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.0675,
+      "p_B": 0.0921
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 5.738,
+      "R_late": 0.492,
+      "R_diff_late_minus_early": -5.247,
+      "R_diff_ci95": [
+       -7.064,
+       -2.597
+      ],
+      "joint_days_per_decade_early": 8.68,
+      "joint_days_per_decade_late": 14.47
+     },
+     "control": {
+      "R_shifted": [
+       1.016,
+       1.184,
+       1.483,
+       1.375
+      ],
+      "mean": 1.264
+     }
+    },
+    "rain_wind": {
+     "full": {
+      "pair": "rain_wind",
+      "R": 0.968,
+      "ci95": [
+       0.64,
+       1.287
+      ],
+      "joint_days": 46,
+      "expected_if_independent": 47.5,
+      "days_A": 1000,
+      "days_B": 1320,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.046,
+      "p_B": 0.0476
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 1.039,
+      "R_late": 0.873,
+      "R_diff_late_minus_early": -0.166,
+      "R_diff_ci95": [
+       -1.104,
+       0.636
+      ],
+      "joint_days_per_decade_early": 2.89,
+      "joint_days_per_decade_late": 9.21
+     },
+     "control": {
+      "R_shifted": [
+       1.157,
+       1.031,
+       1.031,
+       1.073
+      ],
+      "mean": 1.073
+     }
+    },
+    "heat_rain": {
+     "full": {
+      "pair": "heat_rain",
+      "R": 0.727,
+      "ci95": [
+       0.424,
+       1.045
+      ],
+      "joint_days": 34,
+      "expected_if_independent": 46.8,
+      "days_A": 1304,
+      "days_B": 1000,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.0261,
+      "p_B": 0.036
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 0.0,
+      "R_late": 0.653,
+      "R_diff_late_minus_early": 0.653,
+      "R_diff_ci95": [
+       0.389,
+       0.96
+      ],
+      "joint_days_per_decade_early": 0.0,
+      "joint_days_per_decade_late": 8.95
+     },
+     "control": {
+      "R_shifted": [
+       1.455,
+       1.326,
+       0.791,
+       0.749
+      ],
+      "mean": 1.08
+     }
+    },
+    "rain_wet_antecedent": {
+     "full": {
+      "pair": "rain_wet_antecedent",
+      "R": 1.721,
+      "ci95": [
+       1.568,
+       1.888
+      ],
+      "joint_days": 428,
+      "expected_if_independent": 248.7,
+      "days_A": 999,
+      "days_B": 6886,
+      "days_counted": 27752,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.4284,
+      "p_B": 0.2481
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 1.921,
+      "R_late": 1.541,
+      "R_diff_late_minus_early": -0.38,
+      "R_diff_ci95": [
+       -0.7,
+       -0.087
+      ],
+      "joint_days_per_decade_early": 48.68,
+      "joint_days_per_decade_late": 63.95
+     },
+     "control": {
+      "R_shifted": [
+       1.048,
+       0.88,
+       0.98,
+       0.96
+      ],
+      "mean": 0.967
+     }
+    }
+   },
+   "event_days": {
+    "heat": 1304,
+    "gust": 1320,
+    "heavy_rain": 1000,
+    "dry30": 2554,
+    "wet7": 6886
+   },
+   "valid_share": {
+    "heat": 1.0,
+    "gust": 1.0,
+    "heavy_rain": 1.0,
+    "dry30": 0.999,
+    "wet7": 1.0
+   },
+   "lat": -6.21,
+   "lon": 106.85,
+   "climate": "equatorial"
+  },
+  "Lagos": {
+   "pairs": {
+    "heat_drought": {
+     "full": {
+      "pair": "heat_drought",
+      "R": 4.411,
+      "ci95": [
+       3.317,
+       5.894
+      ],
+      "joint_days": 460,
+      "expected_if_independent": 104.3,
+      "days_A": 1172,
+      "days_B": 2438,
+      "days_counted": 27729,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.3925,
+      "p_B": 0.0879
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 2.324,
+      "R_late": 3.088,
+      "R_diff_late_minus_early": 0.764,
+      "R_diff_ci95": [
+       -1.527,
+       2.712
+      ],
+      "joint_days_per_decade_early": 2.37,
+      "joint_days_per_decade_late": 118.68
+     },
+     "control": {
+      "R_shifted": [
+       3.116,
+       1.39,
+       1.285,
+       0.853
+      ],
+      "mean": 1.661
+     }
+    },
+    "rain_wind": {
+     "full": {
+      "pair": "rain_wind",
+      "R": 1.18,
+      "ci95": [
+       0.876,
+       1.672
+      ],
+      "joint_days": 51,
+      "expected_if_independent": 43.2,
+      "days_A": 988,
+      "days_B": 1228,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.0516,
+      "p_B": 0.0442
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 1.709,
+      "R_late": 1.196,
+      "R_diff_late_minus_early": -0.513,
+      "R_diff_ci95": [
+       -1.408,
+       0.372
+      ],
+      "joint_days_per_decade_early": 3.68,
+      "joint_days_per_decade_late": 9.74
+     },
+     "control": {
+      "R_shifted": [
+       1.204,
+       1.412,
+       1.25,
+       0.787
+      ],
+      "mean": 1.163
+     }
+    },
+    "heat_rain": {
+     "full": {
+      "pair": "heat_rain",
+      "R": 0.244,
+      "ci95": [
+       0.0,
+       0.387
+      ],
+      "joint_days": 10,
+      "expected_if_independent": 40.9,
+      "days_A": 1172,
+      "days_B": 988,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.0085,
+      "p_B": 0.0356
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 0.0,
+      "R_late": 0.288,
+      "R_diff_late_minus_early": 0.288,
+      "R_diff_ci95": [
+       0.0,
+       0.463
+      ],
+      "joint_days_per_decade_early": 0.0,
+      "joint_days_per_decade_late": 2.63
+     },
+     "control": {
+      "R_shifted": [
+       0.757,
+       1.051,
+       0.782,
+       1.148
+      ],
+      "mean": 0.934
+     }
+    },
+    "rain_wet_antecedent": {
+     "full": {
+      "pair": "rain_wet_antecedent",
+      "R": 1.949,
+      "ci95": [
+       1.782,
+       2.087
+      ],
+      "joint_days": 473,
+      "expected_if_independent": 242.8,
+      "days_A": 988,
+      "days_B": 6785,
+      "days_counted": 27752,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.4787,
+      "p_B": 0.2445
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 1.855,
+      "R_late": 1.813,
+      "R_diff_late_minus_early": -0.042,
+      "R_diff_ci95": [
+       -0.333,
+       0.262
+      ],
+      "joint_days_per_decade_early": 82.11,
+      "joint_days_per_decade_late": 42.37
+     },
+     "control": {
+      "R_shifted": [
+       1.138,
+       1.071,
+       0.985,
+       1.005
+      ],
+      "mean": 1.05
+     }
+    }
+   },
+   "event_days": {
+    "heat": 1172,
+    "gust": 1228,
+    "heavy_rain": 988,
+    "dry30": 2438,
+    "wet7": 6785
+   },
+   "valid_share": {
+    "heat": 1.0,
+    "gust": 1.0,
+    "heavy_rain": 1.0,
+    "dry30": 0.999,
+    "wet7": 1.0
+   },
+   "lat": 6.52,
+   "lon": 3.38,
+   "climate": "tropical coast"
+  },
+  "Sao Paulo": {
+   "pairs": {
+    "heat_drought": {
+     "full": {
+      "pair": "heat_drought",
+      "R": 2.554,
+      "ci95": [
+       2.101,
+       2.97
+      ],
+      "joint_days": 308,
+      "expected_if_independent": 120.6,
+      "days_A": 1269,
+      "days_B": 2629,
+      "days_counted": 27729,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.2427,
+      "p_B": 0.0948
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 3.123,
+      "R_late": 2.138,
+      "R_diff_late_minus_early": -0.985,
+      "R_diff_ci95": [
+       -1.898,
+       0.01
+      ],
+      "joint_days_per_decade_early": 37.11,
+      "joint_days_per_decade_late": 43.95
+     },
+     "control": {
+      "R_shifted": [
+       1.203,
+       1.162,
+       0.854,
+       0.848
+      ],
+      "mean": 1.017
+     }
+    },
+    "rain_wind": {
+     "full": {
+      "pair": "rain_wind",
+      "R": 2.292,
+      "ci95": [
+       1.848,
+       2.755
+      ],
+      "joint_days": 68,
+      "expected_if_independent": 29.7,
+      "days_A": 619,
+      "days_B": 1331,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.1099,
+      "p_B": 0.0479
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 2.27,
+      "R_late": 2.316,
+      "R_diff_late_minus_early": 0.045,
+      "R_diff_ci95": [
+       -0.843,
+       0.93
+      ],
+      "joint_days_per_decade_early": 8.95,
+      "joint_days_per_decade_late": 8.95
+     },
+     "control": {
+      "R_shifted": [
+       1.314,
+       0.809,
+       0.91,
+       0.843
+      ],
+      "mean": 0.969
+     }
+    },
+    "heat_rain": {
+     "full": {
+      "pair": "heat_rain",
+      "R": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "joint_days": 0,
+      "expected_if_independent": 29.1,
+      "days_A": 1269,
+      "days_B": 619,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.0,
+      "p_B": 0.0223
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 0.0,
+      "R_late": 0.0,
+      "R_diff_late_minus_early": 0.0,
+      "R_diff_ci95": [
+       0.0,
+       0.0
+      ],
+      "joint_days_per_decade_early": 0.0,
+      "joint_days_per_decade_late": 0.0
+     },
+     "control": {
+      "R_shifted": [
+       0.858,
+       0.996,
+       0.961,
+       1.442
+      ],
+      "mean": 1.064
+     }
+    },
+    "rain_wet_antecedent": {
+     "full": {
+      "pair": "rain_wet_antecedent",
+      "R": 1.611,
+      "ci95": [
+       1.455,
+       1.749
+      ],
+      "joint_days": 249,
+      "expected_if_independent": 154.6,
+      "days_A": 619,
+      "days_B": 6912,
+      "days_counted": 27752,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.4023,
+      "p_B": 0.2491
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 1.544,
+      "R_late": 1.642,
+      "R_diff_late_minus_early": 0.098,
+      "R_diff_ci95": [
+       -0.187,
+       0.41
+      ],
+      "joint_days_per_decade_early": 33.42,
+      "joint_days_per_decade_late": 32.11
+     },
+     "control": {
+      "R_shifted": [
+       1.003,
+       1.08,
+       1.035,
+       0.959
+      ],
+      "mean": 1.019
+     }
+    }
+   },
+   "event_days": {
+    "heat": 1269,
+    "gust": 1331,
+    "heavy_rain": 619,
+    "dry30": 2629,
+    "wet7": 6912
+   },
+   "valid_share": {
+    "heat": 1.0,
+    "gust": 1.0,
+    "heavy_rain": 1.0,
+    "dry30": 0.999,
+    "wet7": 1.0
+   },
+   "lat": -23.55,
+   "lon": -46.63,
+   "climate": "subtropical highland"
+  },
+  "Sydney": {
+   "pairs": {
+    "heat_drought": {
+     "full": {
+      "pair": "heat_drought",
+      "R": 1.917,
+      "ci95": [
+       1.578,
+       2.195
+      ],
+      "joint_days": 245,
+      "expected_if_independent": 127.8,
+      "days_A": 1270,
+      "days_B": 2793,
+      "days_counted": 27729,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.1929,
+      "p_B": 0.1007
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 2.379,
+      "R_late": 1.634,
+      "R_diff_late_minus_early": -0.745,
+      "R_diff_ci95": [
+       -1.217,
+       -0.133
+      ],
+      "joint_days_per_decade_early": 32.37,
+      "joint_days_per_decade_late": 32.11
+     },
+     "control": {
+      "R_shifted": [
+       0.906,
+       1.166,
+       1.117,
+       1.039
+      ],
+      "mean": 1.057
+     }
+    },
+    "rain_wind": {
+     "full": {
+      "pair": "rain_wind",
+      "R": 5.238,
+      "ci95": [
+       4.367,
+       6.169
+      ],
+      "joint_days": 99,
+      "expected_if_independent": 18.9,
+      "days_A": 387,
+      "days_B": 1356,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.2558,
+      "p_B": 0.0488
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 5.957,
+      "R_late": 4.67,
+      "R_diff_late_minus_early": -1.288,
+      "R_diff_ci95": [
+       -3.346,
+       0.711
+      ],
+      "joint_days_per_decade_early": 11.58,
+      "joint_days_per_decade_late": 14.47
+     },
+     "control": {
+      "R_shifted": [
+       1.27,
+       0.899,
+       1.058,
+       1.058
+      ],
+      "mean": 1.071
+     }
+    },
+    "heat_rain": {
+     "full": {
+      "pair": "heat_rain",
+      "R": 0.055,
+      "ci95": [
+       0.0,
+       0.183
+      ],
+      "joint_days": 1,
+      "expected_if_independent": 18.0,
+      "days_A": 1272,
+      "days_B": 387,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.0008,
+      "p_B": 0.0139
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 0.0,
+      "R_late": 0.086,
+      "R_diff_late_minus_early": 0.086,
+      "R_diff_ci95": [
+       0.0,
+       0.275
+      ],
+      "joint_days_per_decade_early": 0.0,
+      "joint_days_per_decade_late": 0.26
+     },
+     "control": {
+      "R_shifted": [
+       0.998,
+       0.998,
+       0.998,
+       0.776
+      ],
+      "mean": 0.942
+     }
+    },
+    "rain_wet_antecedent": {
+     "full": {
+      "pair": "rain_wet_antecedent",
+      "R": 2.266,
+      "ci95": [
+       2.053,
+       2.474
+      ],
+      "joint_days": 220,
+      "expected_if_independent": 97.1,
+      "days_A": 387,
+      "days_B": 6942,
+      "days_counted": 27752,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.5685,
+      "p_B": 0.2501
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 2.237,
+      "R_late": 2.233,
+      "R_diff_late_minus_early": -0.004,
+      "R_diff_ci95": [
+       -0.415,
+       0.397
+      ],
+      "joint_days_per_decade_early": 26.84,
+      "joint_days_per_decade_late": 31.05
+     },
+     "control": {
+      "R_shifted": [
+       0.948,
+       0.958,
+       0.958,
+       0.865
+      ],
+      "mean": 0.932
+     }
+    }
+   },
+   "event_days": {
+    "heat": 1272,
+    "gust": 1356,
+    "heavy_rain": 387,
+    "dry30": 2793,
+    "wet7": 6942
+   },
+   "valid_share": {
+    "heat": 1.0,
+    "gust": 1.0,
+    "heavy_rain": 1.0,
+    "dry30": 0.999,
+    "wet7": 1.0
+   },
+   "lat": -33.87,
+   "lon": 151.21,
+   "climate": "temperate coast, southern hemisphere"
+  },
+  "Delhi": {
+   "pairs": {
+    "heat_drought": {
+     "full": {
+      "pair": "heat_drought",
+      "R": 3.799,
+      "ci95": [
+       3.037,
+       4.466
+      ],
+      "joint_days": 311,
+      "expected_if_independent": 81.9,
+      "days_A": 845,
+      "days_B": 2702,
+      "days_counted": 25373,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.368,
+      "p_B": 0.1065
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 2.961,
+      "R_late": 4.792,
+      "R_diff_late_minus_early": 1.831,
+      "R_diff_ci95": [
+       0.358,
+       3.004
+      ],
+      "joint_days_per_decade_early": 48.42,
+      "joint_days_per_decade_late": 33.42
+     },
+     "control": {
+      "R_shifted": [
+       1.061,
+       1.269,
+       1.121,
+       0.881
+      ],
+      "mean": 1.083
+     }
+    },
+    "rain_wind": {
+     "full": {
+      "pair": "rain_wind",
+      "R": 3.626,
+      "ci95": [
+       2.829,
+       4.419
+      ],
+      "joint_days": 56,
+      "expected_if_independent": 15.4,
+      "days_A": 323,
+      "days_B": 1313,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.1734,
+      "p_B": 0.0473
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 3.891,
+      "R_late": 3.374,
+      "R_diff_late_minus_early": -0.516,
+      "R_diff_ci95": [
+       -2.211,
+       1.12
+      ],
+      "joint_days_per_decade_early": 7.63,
+      "joint_days_per_decade_late": 7.11
+     },
+     "control": {
+      "R_shifted": [
+       1.165,
+       0.842,
+       0.842,
+       1.165
+      ],
+      "mean": 1.004
+     }
+    },
+    "heat_rain": {
+     "full": {
+      "pair": "heat_rain",
+      "R": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "joint_days": 0,
+      "expected_if_independent": 12.1,
+      "days_A": 911,
+      "days_B": 323,
+      "days_counted": 27759,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.0,
+      "p_B": 0.0116
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 0.0,
+      "R_late": 0.0,
+      "R_diff_late_minus_early": 0.0,
+      "R_diff_ci95": [
+       0.0,
+       0.0
+      ],
+      "joint_days_per_decade_early": 0.0,
+      "joint_days_per_decade_late": 0.0
+     },
+     "control": {
+      "R_shifted": [
+       0.992,
+       1.322,
+       1.488,
+       0.579
+      ],
+      "mean": 1.095
+     }
+    },
+    "rain_wet_antecedent": {
+     "full": {
+      "pair": "rain_wet_antecedent",
+      "R": 2.084,
+      "ci95": [
+       1.86,
+       2.257
+      ],
+      "joint_days": 166,
+      "expected_if_independent": 79.6,
+      "days_A": 323,
+      "days_B": 6672,
+      "days_counted": 27752,
+      "years": [
+       1950,
+       2025
+      ],
+      "p_B_given_A": 0.5139,
+      "p_B": 0.2404
+     },
+     "change": {
+      "early_years": [
+       1950,
+       1987
+      ],
+      "late_years": [
+       1988,
+       2025
+      ],
+      "R_early": 2.128,
+      "R_late": 1.977,
+      "R_diff_late_minus_early": -0.152,
+      "R_diff_ci95": [
+       -0.554,
+       0.239
+      ],
+      "joint_days_per_decade_early": 23.95,
+      "joint_days_per_decade_late": 19.74
+     },
+     "control": {
+      "R_shifted": [
+       0.992,
+       1.105,
+       0.917,
+       0.791
+      ],
+      "mean": 0.951
+     }
+    }
+   },
+   "event_days": {
+    "heat": 911,
+    "gust": 1313,
+    "heavy_rain": 323,
+    "dry30": 2702,
+    "wet7": 6672
+   },
+   "valid_share": {
+    "heat": 1.0,
+    "gust": 1.0,
+    "heavy_rain": 1.0,
+    "dry30": 0.914,
+    "wet7": 1.0
+   },
+   "lat": 28.61,
+   "lon": 77.21,
+   "climate": "semi-arid monsoon"
+  }
+ },
+ "limits": [
+  "Same-day dependence of reanalysis extremes at one grid cell; not observations and not damage.",
+  "ERA5 smooths rain and gust extremes and has its own biases, so dependence may differ from stations.",
+  "Ten sites, four pairs: no claim is made beyond them.",
+  "Thresholds are the site's own percentiles for that time of year (a +-15-day window) over 1950-2025; the early/late split is two halves of that record, not warming levels."
+ ]
+}
