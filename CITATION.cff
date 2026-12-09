@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. The code is source-available under PolyForm Noncommercial 1.0.0, not open source; commercial use needs written permission."
+title: "climrisk-engine"
+type: software
+version: "0.8.0"
+authors:
+  - family-names: "Dhamodhara Kannan"
+    given-names: "Shrinivash"
+repository-code: "https://github.com/ClimRIsk/climrisk-engine"
+license: PolyForm-Noncommercial-1.0.0
+abstract: "Screening-grade physical climate-risk engine with a per-site evidence and uncertainty ledger. Source-available (PolyForm Noncommercial 1.0.0). Not an underwriting model."

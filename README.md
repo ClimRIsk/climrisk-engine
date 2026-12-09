@@ -60,7 +60,7 @@ Hazard frequencies are historical with no climate uplift. Flood depth-damage and
 
 ## Licence
 
-PolyForm Noncommercial 1.0.0 (see `LICENSE`): free to read, run, modify and evaluate for non-commercial purposes; commercial use needs written permission. Data sources keep their own licences (EA OGL v3, Copernicus, PDOK, USGS, OpenStreetMap ODbL and others).
+**Source-available, not open source.** The code is under PolyForm Noncommercial 1.0.0 (see `LICENSE`): you may read, run, modify and evaluate it for research, study and other non-commercial purposes. Commercial use needs the licensor's written permission. That is not an open-source licence in the Open Source Initiative sense, so this project is described as source-available. Data sources keep their own licences (EA OGL v3, Copernicus, PDOK, USGS, OpenStreetMap ODbL and others); some are non-commercial or unresolved, and the register is in `docs/INDIA_FLOOD_ATLAS_CHECK.md` and `docs/LICENCE_POSITION.md`.
 
 ## Deployment note
 
